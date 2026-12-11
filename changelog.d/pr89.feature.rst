@@ -1,0 +1,12 @@
+Added the historical admission entry point in ``semver.admission``. It
+decides whether a test format upload may count as a formal batch using time
+limited, source specific exemption clauses scoped to semantic version ranges,
+and reports a verdict that cannot be established from the known evidence as
+unverifiable instead of guessing.
+
+``AdmissionLedger`` stores the original permit and revocation receipts with
+the moment each receipt actually arrived, reports duplicated receipts as
+duplicates, keeps backdated revocations and backfilled permits out of earlier
+views, records every receiving decision with the snapshot revision and the
+original permit receipt, and serves audit pages bounded by the queried source
+and time window.

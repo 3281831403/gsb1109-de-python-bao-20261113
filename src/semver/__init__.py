@@ -28,6 +28,19 @@ from ._deprecated import (
     main,
 )
 from .version import Version, VersionInfo
+from .admission import (
+    AdmissionDecision,
+    AdmissionLedger,
+    AdmissionRecord,
+    Artifact,
+    AuditPage,
+    PermitReceipt,
+    ReleaseExemption,
+    ReleaseGate,
+    RevocationReceipt,
+    TraceEntry,
+    VersionRange,
+)
 from .__about__ import (
     __version__,
     __author__,
@@ -62,6 +75,17 @@ __all__ = [
     "main",
     "Version",
     "VersionInfo",
+    "AdmissionDecision",
+    "AdmissionLedger",
+    "AdmissionRecord",
+    "Artifact",
+    "AuditPage",
+    "PermitReceipt",
+    "ReleaseExemption",
+    "ReleaseGate",
+    "RevocationReceipt",
+    "TraceEntry",
+    "VersionRange",
     "__version__",
     "__author__",
     "__maintainer__",
