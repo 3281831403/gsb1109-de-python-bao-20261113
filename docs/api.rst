@@ -77,6 +77,14 @@ referencing.retrieval
 .. autoclass:: referencing.retrieval._T
 
 
+referencing.disclosure
+^^^^^^^^^^^^^^^^^^^^^^
+
+.. automodule:: referencing.disclosure
+   :members:
+   :undoc-members:
+
+
 referencing.typing
 ^^^^^^^^^^^^^^^^^^
 

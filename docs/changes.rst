@@ -2,6 +2,16 @@
 Changelog
 =========
 
+v0.38.0
+-------
+
+* Add ``referencing.disclosure``, for building and verifying field-scoped
+  contract deliveries across trust boundaries: only approved fields of
+  approved contracts are published, conflicting approvals are reported
+  alongside the authorizations which caused them, and an on-disk package can
+  be re-verified to reproduce the approved explanations without carrying any
+  internal definitions.
+
 v0.37.0
 -------
 
