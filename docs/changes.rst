@@ -2,6 +2,17 @@
 Changelog
 =========
 
+Unreleased
+----------
+
+* Add `referencing.attestation`, a module for managing external resources whose origin may be withdrawn, mirrored, or re-attested.
+  A `~referencing.attestation.Ledger` records concrete `~referencing.attestation.Source` objects grouped under a stable logical name, along with partial or full `~referencing.attestation.Attestation` approvals, withdrawals, and source redirects.
+* Local reads produce a `~referencing.attestation.Receipt` reconciling the bytes actually served against the attestation's content digest.
+  An authenticated `~referencing.attestation.FrozenDelivery` is only emitted for an unwithdrawn source whose receipt matches, preserving both the delivered contents and the approval basis so historical deliveries stay auditable after later withdrawals.
+* Add `~referencing.attestation.Ledger.acceptance`, which classifies every entry for a logical resource as available, pending a new attestation, or orphaned, each verdict carrying the original attestation and local receipt as re-checkable evidence.
+* Redirect chains reject cycles, and a healthy source is never blocked by a delayed or failed one.
+* Add `referencing.exceptions.UnauthenticatedSource`, `referencing.exceptions.AttestationMismatch`, `referencing.exceptions.CircularSourceSwitch`, and `referencing.exceptions.NoAcceptingSource`.
+
 v0.37.0
 -------
 

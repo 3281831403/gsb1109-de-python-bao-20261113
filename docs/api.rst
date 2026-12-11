@@ -77,6 +77,14 @@ referencing.retrieval
 .. autoclass:: referencing.retrieval._T
 
 
+referencing.attestation
+^^^^^^^^^^^^^^^^^^^^^^^
+
+.. automodule:: referencing.attestation
+   :members:
+   :undoc-members:
+
+
 referencing.typing
 ^^^^^^^^^^^^^^^^^^
 

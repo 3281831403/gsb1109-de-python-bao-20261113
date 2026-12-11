@@ -24,6 +24,17 @@ thunks = (
     lambda: exceptions.PointerToNowhere(resource=TRUE, ref="urn:example:foo"),
     lambda: exceptions.Unresolvable("urn:example:foo"),
     lambda: exceptions.Unretrievable("urn:example:foo"),
+    lambda: exceptions.UnauthenticatedSource("urn:example:foo"),
+    lambda: exceptions.AttestationMismatch(
+        ref="urn:example:foo",
+        expected="a",
+        actual="b",
+    ),
+    lambda: exceptions.CircularSourceSwitch(
+        ref="urn:example:foo",
+        chain=("urn:example:foo", "urn:example:bar"),
+    ),
+    lambda: exceptions.NoAcceptingSource("urn:example:foo"),
 )
 
 

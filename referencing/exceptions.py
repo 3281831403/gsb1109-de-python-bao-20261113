@@ -163,3 +163,90 @@ class InvalidAnchor(Unresolvable):
             f"to use '#/{self.anchor}', as the slash is required *before each "
             "segment* of a JSON pointer."
         )
+
+
+@frozen
+class UnauthenticatedSource(KeyError):
+    """
+    A read was attempted from a source with no currently effective approval.
+
+    No authenticated conclusion may be produced for the source until a valid
+    attestation -- whose digest matches the source's actual contents -- is
+    registered.
+    """
+
+    ref: URI
+
+    def __eq__(self, other: object) -> bool:
+        if self.__class__ is not other.__class__:
+            return NotImplemented
+        return attrs.astuple(self) == attrs.astuple(other)
+
+    def __hash__(self) -> int:
+        return hash(attrs.astuple(self))
+
+
+@frozen
+class AttestationMismatch(KeyError):
+    """
+    An attestation does not match the actual contents it claims to approve.
+
+    The digest recorded in the attestation cannot be reconciled against a
+    local read of the source, so the source is not safe to read from even
+    though an attestation document exists.
+    """
+
+    ref: URI
+    expected: str
+    actual: str
+
+    def __eq__(self, other: object) -> bool:
+        if self.__class__ is not other.__class__:
+            return NotImplemented
+        return attrs.astuple(self) == attrs.astuple(other)
+
+    def __hash__(self) -> int:
+        return hash(attrs.astuple(self))
+
+
+@frozen
+class CircularSourceSwitch(Exception):
+    """
+    A source redirect would form a cycle of resource switches.
+
+    Switching chains are followed until their terminal source. A redirect
+    that points back at a source already present in the chain is rejected so
+    resolution can never loop.
+    """
+
+    ref: URI
+    chain: tuple[URI, ...]
+
+    def __eq__(self, other: object) -> bool:
+        if self.__class__ is not other.__class__:
+            return NotImplemented
+        return attrs.astuple(self) == attrs.astuple(other)
+
+    def __hash__(self) -> int:
+        return hash(attrs.astuple(self))
+
+
+@frozen
+class NoAcceptingSource(KeyError):
+    """
+    No source is able to serve a logical resource at acceptance time.
+
+    Every known mirror or entry for the resource has either been withdrawn or
+    lacks an effective, content-reconcilable attestation, leaving nobody to
+    take over.
+    """
+
+    ref: URI
+
+    def __eq__(self, other: object) -> bool:
+        if self.__class__ is not other.__class__:
+            return NotImplemented
+        return attrs.astuple(self) == attrs.astuple(other)
+
+    def __hash__(self) -> int:
+        return hash(attrs.astuple(self))
